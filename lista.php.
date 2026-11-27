@@ -1,0 +1,40 @@
+<?php
+require_once "conecta.php";
+
+$sql = "SELECT id, nome, cpf FROM aluno";
+$resultado = $conn->query($sql);
+?>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Alunos</title>
+</head>
+<body>
+
+    <h1>Alunos Cadastrados</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>CPF</th>
+        </tr>
+
+        <?php while ($aluno = $resultado->fetch_assoc()) { ?>
+            <tr>
+                <td><?php echo $aluno["id"]; ?></td>
+                <td><?php echo htmlspecialchars($aluno["nome"]); ?></td>
+                <td><?php echo htmlspecialchars($aluno["cpf"]); ?></td>
+            </tr>
+        <?php } ?>
+
+    </table>
+
+</body>
+</html>
+
+<?php
+$conn->close();
+?>

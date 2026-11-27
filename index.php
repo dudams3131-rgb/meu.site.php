@@ -1,10 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Meu Primeiro Site PHP</title>
+    <meta charset="UTF-8">
+    <title>Login de Alunos</title>
 </head>
 <body>
-    <?php echo "<h1>Olá, mundo!</h1>" ?>
+
+    <h1>Área do Aluno</h1>
+
+    <form action="login.php" method="POST">
+
+        <label>CPF:</label>
+        <input type="text" name="cpf" maxlength="11" required>
+
+        <br><br>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" required>
+
+        <br><br>
+
+        <button type="submit">Entrar</button>
+
+    </form>
+
 </body>
 </html>
